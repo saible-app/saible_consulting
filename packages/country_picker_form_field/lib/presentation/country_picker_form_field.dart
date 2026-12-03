@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Presentation layer for [CountryPickerFormField].
+library;
+
 import 'package:country_picker_form_field/application/country_picker_mode.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +23,7 @@ import 'package:saible_consulting_core/application/text_search_item.dart';
 import 'package:saible_consulting_core/domain/iso3166_countries.dart';
 import 'package:saible_consulting_core/presentation/countries_provider.dart';
 import 'package:saible_consulting_core/presentation/nation_tile.dart';
+import 'package:saible_consulting_core/presentation/semantic_field.dart';
 
 class const _DefaultSuffix({
   this.country
@@ -355,6 +359,7 @@ class CountryPickerFormField({
   this.include,
   this.exclude,
   this.filter,
+  this.semanticId,
 }) extends StatelessWidget {
   /// The [Key] for the country search anchor view.
   static const Key countrySearchAnchorKey = Key('countryPicker_searchAnchor');
@@ -466,20 +471,32 @@ class CountryPickerFormField({
   /// [Form] saves, i.e. through `Form.save()`.
   final void Function(Iso3166Country? country)? onSaved;
 
+  /// Optional semantic identifier. When non-null, wraps the field in a
+  /// [SemanticField] with this `identifier`.
+  final String? semanticId;
+
   @override
-  Widget build(BuildContext context) => CountriesProvider(
-    include: include,
-    exclude: exclude,
-    child: _CountryPicker(
-      decoration: decoration, 
-      onCountryPicked: onCountryPicked,
-      initial: initial,
-      favorites: favorites,
-      focusNode: focusNode,
-      validator: validator,
-      onSaved: onSaved,
-      filter: filter,
-      mode: mode,
-    )
-  );
+  Widget build(BuildContext context) {
+    final child = CountriesProvider(
+      include: include,
+      exclude: exclude,
+      child: _CountryPicker(
+        decoration: decoration, 
+        onCountryPicked: onCountryPicked,
+        initial: initial,
+        favorites: favorites,
+        focusNode: focusNode,
+        validator: validator,
+        onSaved: onSaved,
+        filter: filter,
+        mode: mode,
+      ),
+    );
+    if (semanticId == null) return child;
+    return SemanticField(
+      identifier: semanticId,
+      message: decoration?.errorText,
+      child: child,
+    );
+  }
 }

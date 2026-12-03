@@ -14,6 +14,7 @@
 
 import 'package:country_picker_form_field/country_picker_form_field.dart';
 import 'package:date_picker_form_field/date_picker_form_field.dart';
+import 'package:date_picker_form_field/date_picker_form_field.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:form_demo/main.dart';
 import 'package:form_demo/presentation/language_menu.dart';
@@ -323,7 +324,9 @@ void main() {
       expect(submitButton.onPressed, isNotNull);
 
       // 5. Tap submit button
-      await tester.tap(find.widgetWithText(FilledButton, 'Submit Demo Form'));
+      final submitFinder = find.widgetWithText(FilledButton, 'Submit Demo Form');
+      await tester.ensureVisible(submitFinder);
+      await tester.tap(submitFinder);
       await tester.pumpAndSettle();
 
       // Verify SnackBar content
@@ -333,6 +336,27 @@ void main() {
       expect(find.textContaining('Nationality: United Kingdom'), findsOneWidget);
       expect(find.textContaining('Country of Residence: Jersey'), findsOneWidget);
       expect(find.textContaining('Phone: +44 20 7946 0123'), findsOneWidget);
+    });
+
+    testWidgets('renders Travel Dates DateRangePickerFormField with localised label and formats typed range', (tester) async {
+      await tester.pumpWidget(const DemoApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Travel Dates (Optional)'), findsOneWidget);
+      final rangeField = find.byKey(DateRangePickerFormField.textInputKey);
+      expect(rangeField, findsOneWidget);
+
+      await tester.enterText(rangeField, '0102202601032026');
+      await tester.pump();
+      expect(find.text('01/02/2026 - 01/03/2026'), findsOneWidget);
+
+      // Switch language to German and verify label localises
+      await tester.tap(find.byTooltip('Language'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Deutsch'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Reisedaten (Optional)'), findsOneWidget);
     });
   });
 }

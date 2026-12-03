@@ -302,6 +302,7 @@ latest releases as of 1 October 2026:
 | --- | --: | --: | --- | --- |
 | [`intl_phone_number_input`](https://pub.dev/packages/intl_phone_number_input) | 926 | 128k | 0.7.5 (Sep 2025) | The most-used option and also built on `dlibphonenumber`. Its `InternationalPhoneNumberInput` offers selector styles (dropdown, bottom sheet, dialog), but it asks you to assemble more of the field yourself, and its flags are image assets unless you opt into emoji. Published by an unverified uploader. |
 | [`intl_phone_field`](https://pub.dev/packages/intl_phone_field) | 782 | 119k | 3.2.0 (Jun 2023) | No release since 2023, so its validation rules are frozen rather than tracking current numbering plans. |
+| [`phone_form_field`](https://pub.dev/packages/phone_form_field) | 228 | 59.4k | 12.0.1 (Oct 2026) | The closest feature match: a `FormField` with a country selector available as a page, dialog, modal sheet or draggable sheet, localized country names in 32 languages and built-in validators (required, valid, valid mobile, valid fixed line). It parses with `phone_numbers_parser`, a pure-Dart library merely inspired by libphonenumber rather than Google's `dlibphonenumber`, and it draws flags from bundled `circle_flags` image assets instead of Unicode emojis. Published by an unverified uploader. |
 | [`phone_number_field`](https://pub.dev/packages/phone_number_field) | 6 | 94 | 1.2.0 (Jul 2025) | Minimal: English-only country names and regex-based validation. |
 
 Pick `phone_number_form_field` when you want libphonenumber-grade parsing and an

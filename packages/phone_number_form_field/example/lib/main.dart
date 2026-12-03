@@ -14,7 +14,6 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:phone_number_form_field/phone_number_form_field.dart';
-import 'package:saible_consulting_core/saible_consulting_core.dart';
 
 /// Runs the `phone_number_form_field` example application.
 void main() => runApp(const PhoneNumberExampleApp());

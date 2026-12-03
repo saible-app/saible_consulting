@@ -35,6 +35,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dateOfBirthLabel => '生年月日';
 
   @override
+  String get travelDatesLabel => '旅行日程（任意）';
+
+  @override
   String get nationalityErrorRequired => '国籍は必須です。';
 
   @override

@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "生年月日",
+  "travelDatesLabel": "旅行日程（任意）",
   "nationalityErrorRequired": "国籍は必須です。",
   "nationalityLabel": "国籍",
   "countryOfResidenceErrorRequired": "居住国は必須です。",

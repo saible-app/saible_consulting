@@ -12,6 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// An international phone number form field with country code selection,
+/// as-you-type formatting, and E.164 validation.
+library;
+
+export 'package:saible_consulting_core/saible_consulting_core.dart'
+    show CountryLocalizations, SaibleLocalizations;
+
 export 'application/phone_util.dart';
 export 'domain/phone_number.dart';
 export 'presentation/as_you_type_phone_number_formatter.dart';

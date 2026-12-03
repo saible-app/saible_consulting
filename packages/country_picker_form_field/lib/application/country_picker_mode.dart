@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Display modes for `CountryPickerFormField`.
+library;
+
 /// Choose whether you want the country list to open in its own context (effectively in an overlaid page),
 /// or in-place.
 /// 

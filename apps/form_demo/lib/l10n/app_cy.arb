@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "Dyddiad Geni",
+  "travelDatesLabel": "Dyddiadau Teithio (Dewisol)",
   "nationalityErrorRequired": "Mae angen eich cenedligrwydd.",
   "nationalityLabel": "Cenedligrwydd",
   "countryOfResidenceErrorRequired": "Mae angen eich gwlad breswyl.",

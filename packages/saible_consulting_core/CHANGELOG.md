@@ -1,3 +1,11 @@
+## 1.1.0
+
+* Added `SemanticField` accessibility wrapper for form fields with optional
+  `identifier` and validation `message`.
+* Updated `CountryLocalizations` delegate imports to use `package:material_ui/material_ui.dart`
+  and `package:cupertino_ui/cupertino_ui.dart`.
+* Bumped version to `1.1.0` across the Saible Consulting package suite.
+
 ## 1.0.6
 
 * `FlagIcon.forIso3166` accepts an optional `style`, letting callers override the

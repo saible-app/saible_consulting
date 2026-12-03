@@ -36,6 +36,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dateOfBirthLabel => 'Geburtsdatum';
 
   @override
+  String get travelDatesLabel => 'Reisedaten (Optional)';
+
+  @override
   String get nationalityErrorRequired => 'Ihre Staatsangehörigkeit ist erforderlich.';
 
   @override

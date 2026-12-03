@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "Date of Birth",
+  "travelDatesLabel": "Travel Dates (Optional)",
   "nationalityErrorRequired": "Your nationality is required.",
   "nationalityLabel": "Nationality",
   "countryOfResidenceErrorRequired": "Your country of residence is required.",

@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "Geburtsdatum",
+  "travelDatesLabel": "Reisedaten (Optional)",
   "nationalityErrorRequired": "Ihre Staatsangehörigkeit ist erforderlich.",
   "nationalityLabel": "Staatsangehörigkeit",
   "countryOfResidenceErrorRequired": "Ihr Wohnsitzland ist erforderlich.",

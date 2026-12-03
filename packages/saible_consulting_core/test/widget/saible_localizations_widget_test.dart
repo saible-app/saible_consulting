@@ -16,6 +16,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:saible_consulting_core/saible_consulting_core.dart';
 
+Future<({MaterialLocalizations material, CountryLocalizations country})> pumpLocalizedApp(
+  WidgetTester tester,
+  Locale locale,
+) async {
+  late MaterialLocalizations materialLocalizations;
+  late CountryLocalizations countryLocalizations;
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: locale,
+      supportedLocales: SaibleLocalizations.supportedLocales,
+      localizationsDelegates: SaibleLocalizations.localizationsDelegates,
+      home: Builder(
+        builder: (context) {
+          materialLocalizations = MaterialLocalizations.of(context);
+          countryLocalizations = CountryLocalizations.of(context);
+          return const SizedBox.shrink();
+        },
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return (material: materialLocalizations, country: countryLocalizations);
+}
+
+void verifyGermanLocalizations(
+  ({MaterialLocalizations material, CountryLocalizations country}) l10n,
+) {
+  expect(l10n.country.country_GB, 'Vereinigtes Königreich');
+  expect(l10n.material.cancelButtonLabel, 'Abbrechen');
+}
+
 void main() {
   test('SaibleLocalizations lists every delegate type exactly once', () {
     final delegateTypes = SaibleLocalizations.localizationsDelegates
@@ -39,30 +70,7 @@ void main() {
   });
 
   testWidgets('SaibleLocalizations delegates resolve material_ui strings for a supported locale', (tester) async {
-    late MaterialLocalizations materialLocalizations;
-    late CountryLocalizations countryLocalizations;
-
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('de'),
-        supportedLocales: SaibleLocalizations.supportedLocales,
-        localizationsDelegates: SaibleLocalizations.localizationsDelegates,
-        home: Builder(
-          builder: (context) {
-            materialLocalizations = MaterialLocalizations.of(context);
-            countryLocalizations = CountryLocalizations.of(context);
-            return const SizedBox.shrink();
-          },
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    // Country names come from this package...
-    expect(countryLocalizations.country_GB, 'Vereinigtes Königreich');
-    // ...while Material-owned strings come from material_ui's delegates, which
-    // the legacy flutter_localizations delegates in
-    // CountryLocalizations.localizationsDelegates would never satisfy.
-    expect(materialLocalizations.cancelButtonLabel, 'Abbrechen');
+    final l10n = await pumpLocalizedApp(tester, const Locale('de'));
+    verifyGermanLocalizations(l10n);
   });
 }

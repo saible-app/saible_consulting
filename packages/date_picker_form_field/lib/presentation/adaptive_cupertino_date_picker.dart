@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Cupertino-styled adaptive date picker implementation.
+library;
+
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';

@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Presentation layer for [DatePickerFormField].
+library;
+
 import 'package:date_picker_form_field/presentation/adaptive_date_picker.dart';
 import 'package:date_picker_form_field/presentation/adaptive_date_picker_provider.dart';
 import 'package:date_picker_form_field/presentation/date_input_formatter.dart';
@@ -19,6 +22,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:saible_consulting_core/saible_consulting_core.dart' show SemanticField;
 
 /// The current state of a date input field, containing the parsed `parsedDate`
 /// (or `null` if invalid, incomplete, or out of range) and the `rawText` as typed.
@@ -27,10 +31,10 @@ typedef DateInputValue = ({
   String rawText,
 });
 
-/// The default earliest allowable date for [_DatePickerFormField], January 1, 1900.
+/// The default earliest allowable date for [DatePickerFormField], January 1, 1900.
 final defaultFirstDate = DateTime(1900);
 
-/// The default latest allowable date for [_DatePickerFormField], December 31, 2099.
+/// The default latest allowable date for [DatePickerFormField], December 31, 2099.
 final defaultLastDate = DateTime(2099, 12, 31);
 
 Future<DateTime?> _chooseDate(
@@ -232,6 +236,7 @@ class const DatePickerFormField({
   this.validator,
   this.onSaved,
   this.datePicker,
+  this.semanticId,
 }) extends StatelessWidget {
   /// The [Key] for the text input field.
   static const textInputKey = Key('datePickerTextField_textInput');
@@ -303,23 +308,35 @@ class const DatePickerFormField({
   /// An optional custom [AdaptiveDatePicker] to override the platform default.
   final AdaptiveDatePicker? datePicker;
 
+  /// Optional semantic identifier. When non-null, wraps the field in a
+  /// [SemanticField] with this `identifier`.
+  final String? semanticId;
+
   @override
-  Widget build(BuildContext context) => AdaptiveDatePickerProvider(
-    datePicker: datePicker,
-    child: _DatePickerFormField(
-      initialDate: initialDate,
-      firstDate: firstDate,
-      lastDate: lastDate,
-      decoration: decoration,
-      onPickDate: onPickDate,
-      onDateChanged: onDateChanged,
-      onEditText: onEditText,
-      onFieldSubmitted: onFieldSubmitted,
-      onEditingComplete: onEditingComplete,
-      focusNode: focusNode,
-      pickerHelpText: pickerHelpText,
-      validator: validator,
-      onSaved: onSaved,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final child = AdaptiveDatePickerProvider(
+      datePicker: datePicker,
+      child: _DatePickerFormField(
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+        decoration: decoration,
+        onPickDate: onPickDate,
+        onDateChanged: onDateChanged,
+        onEditText: onEditText,
+        onFieldSubmitted: onFieldSubmitted,
+        onEditingComplete: onEditingComplete,
+        focusNode: focusNode,
+        pickerHelpText: pickerHelpText,
+        validator: validator,
+        onSaved: onSaved,
+      ),
+    );
+    if (semanticId == null) return child;
+    return SemanticField(
+      identifier: semanticId,
+      message: decoration?.errorText,
+      child: child,
+    );
+  }
 }

@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Inherited provider that supplies an [AdaptiveDatePicker] for the current platform.
+library;
+
 import 'package:date_picker_form_field/presentation/adaptive_cupertino_date_picker.dart';
 import 'package:date_picker_form_field/presentation/adaptive_date_picker.dart';
 import 'package:date_picker_form_field/presentation/adaptive_material_date_picker.dart';
