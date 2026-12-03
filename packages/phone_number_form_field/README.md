@@ -268,9 +268,19 @@ PhoneNumberFormField(
 
 ---
 
-## Testing
+## Testing & Accessibility
 
-`PhoneNumberFormField` exposes stable testing keys for automation:
+`PhoneNumberFormField` exposes stable testing keys and an optional `semanticId`
+parameter for screen readers and integration/E2E tests:
+
+- `semanticId`: When provided, wraps the field in `SemanticField` (from
+  `saible_consulting_core`), setting `Semantics(container: true, identifier: semanticId, ...)`
+  and surfacing `decoration?.errorText` as the semantic validation hint. This
+  gives screen readers clear validation feedback, keeps Flutter Web `<input>`
+  elements stable during validation rebuilds, and provides deterministic
+  `identifier` locators for integration and E2E tests (e.g. Appium / Playwright).
+
+`PhoneNumberFormField` also exposes stable testing keys for automation:
 
 - `PhoneNumberFormField.countrySearchAnchorKey`: Key for the prefix search anchor.
 - `PhoneNumberFormField.textInputKey`: Key for the phone number text entry field.
@@ -296,19 +306,33 @@ await tester.pumpAndSettle();
 ## How this compares
 
 Alternative pub.dev packages, with their like counts, 30-day downloads and
-latest releases as of 1 October 2026:
+latest releases as of 3 December 2026:
 
 | Package | Likes | Downloads | Latest | Trade-offs |
 | --- | --: | --: | --- | --- |
-| [`intl_phone_number_input`](https://pub.dev/packages/intl_phone_number_input) | 926 | 128k | 0.7.5 (Sep 2025) | The most-used option and also built on `dlibphonenumber`. Its `InternationalPhoneNumberInput` offers selector styles (dropdown, bottom sheet, dialog), but it asks you to assemble more of the field yourself, and its flags are image assets unless you opt into emoji. Published by an unverified uploader. |
-| [`intl_phone_field`](https://pub.dev/packages/intl_phone_field) | 782 | 119k | 3.2.0 (Jun 2023) | No release since 2023, so its validation rules are frozen rather than tracking current numbering plans. |
-| [`phone_form_field`](https://pub.dev/packages/phone_form_field) | 228 | 59.4k | 12.0.1 (Oct 2026) | The closest feature match: a `FormField` with a country selector available as a page, dialog, modal sheet or draggable sheet, localized country names in 32 languages and built-in validators (required, valid, valid mobile, valid fixed line). It parses with `phone_numbers_parser`, a pure-Dart library merely inspired by libphonenumber rather than Google's `dlibphonenumber`, and it draws flags from bundled `circle_flags` image assets instead of Unicode emojis. Published by an unverified uploader. |
-| [`phone_number_field`](https://pub.dev/packages/phone_number_field) | 6 | 94 | 1.2.0 (Jul 2025) | Minimal: English-only country names and regex-based validation. |
+| [`intl_phone_number_input`](https://pub.dev/packages/intl_phone_number_input) | 928 | 86.8k | 0.7.5 (Sep 2025) | The most-used option and also built on `dlibphonenumber`. Its `InternationalPhoneNumberInput` offers selector styles (dropdown, bottom sheet, dialog), but it asks you to assemble more of the field yourself, and its flags are image assets unless you opt into emoji. Published by an unverified uploader. |
+| [`intl_phone_field`](https://pub.dev/packages/intl_phone_field) | 783 | 156k | 3.2.0 (Jun 2023) | No release since 2023, so its validation rules are frozen rather than tracking current numbering plans. |
+| [`phone_form_field`](https://pub.dev/packages/phone_form_field) | 230 | 66.2k | 12.0.8 (Nov 2026) | The closest feature match: a `FormField` with a country selector available as a page, dialog, modal sheet or draggable sheet, localized country names in 32 languages and built-in validators (required, valid, valid mobile, valid fixed line). It parses with `phone_numbers_parser`, a pure-Dart library merely inspired by libphonenumber rather than Google's `dlibphonenumber`, and it draws flags from bundled `circle_flags` image assets instead of Unicode emojis. Published by an unverified uploader. |
+| [`phone_number_field`](https://pub.dev/packages/phone_number_field) | 6 | 64 | 1.2.0 (Jul 2025) | Minimal: English-only country names and regex-based validation. |
 
 Pick `phone_number_form_field` when you want libphonenumber-grade parsing and an
 E.164 result from a single widget that drops straight into a `Form`, with an
-offline dial code picker that fuzzy-searches all 249 countries in 39 languages
-and renders Unicode flag emojis instead of bundling flag assets.
+offline dial code picker that fuzzy-searches all 249 countries in 39 languages,
+`semanticId` accessibility/E2E support, and renders Unicode flag emojis instead
+of bundling flag assets.
+
+---
+
+## Related Packages
+
+Part of the **Saible Consulting** Flutter form field suite:
+
+| Package | Description |
+| --- | --- |
+| [`date_picker_form_field`](https://pub.dev/packages/date_picker_form_field) | Locale-aware date & date-range form fields with adaptive Material/Cupertino pickers |
+| [`country_picker_form_field`](https://pub.dev/packages/country_picker_form_field) | Fuzzy-search country picker form field with 39-language support & Unicode flags |
+| [`phone_number_form_field`](https://pub.dev/packages/phone_number_form_field) | International E.164 phone number form field with as-you-type formatting |
+| [`saible_consulting_core`](https://pub.dev/packages/saible_consulting_core) | Shared ISO-3166 data, 39-language localizations & `SemanticField` |
 
 ---
 

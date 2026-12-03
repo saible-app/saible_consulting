@@ -1,5 +1,5 @@
 name: date_picker_form_field
-description: "Locale-aware date form field with a calendar picker and typed manual entry in the local date format"
+description: "Locale-aware date and date-range form fields with adaptive Material/Cupertino calendar pickers and typed manual entry"
 version: 1.1.0
 repository: https://github.com/saible-app/saible_consulting
 issue_tracker: https://github.com/saible-app/saible_consulting/issues
@@ -7,9 +7,15 @@ issue_tracker: https://github.com/saible-app/saible_consulting/issues
 topics:
   - flutter
   - date
+  - date-range
   - form
   - input
-  - localization
+
+screenshots:
+  - description: 'Locale-aware date picker form field'
+    path: doc/images/dob_thumbnail.png
+  - description: 'Multi-language date formatting'
+    path: doc/images/language_thumbnail.png
 
 environment:
   sdk: ^3.13.2

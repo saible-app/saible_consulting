@@ -61,7 +61,7 @@ Add `date_picker_form_field` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  date_picker_form_field: ^1.0.6
+  date_picker_form_field: ^1.1.0
 ```
 
 > **UI library:** this package is built on `material_ui`, the official Flutter
@@ -178,6 +178,33 @@ class _DateOfBirthExampleState extends State<DateOfBirthExample> {
     );
   }
 }
+```
+
+### `DateRangePickerFormField`
+
+`DateRangePickerFormField` extends the same locale-aware, dual-mode workflow to
+date ranges (`DateTimeRange`). It formats typed digits automatically as
+`<start> <rangeSeparator> <end>` (e.g. typing `0102202601032026` in `en-GB`
+produces `01/02/2026 - 01/03/2026`) and launches `showDateRangePicker` on
+Material or a Start/End `CupertinoDatePicker` modal on iOS/macOS.
+
+```dart
+DateRangePickerFormField(
+  firstDate: DateTime.now(),
+  lastDate: DateTime(2030, 12, 31),
+  rangeSeparator: '-', // Customisable single-character separator (default: '-')
+  semanticId: 'travel_dates',
+  decoration: const InputDecoration(
+    labelText: 'Travel Dates',
+    border: OutlineInputBorder(),
+  ),
+  onDateRangeChanged: (value) {
+    print('Typed: ${value.rawText}, Range: ${value.parsedDateRange}');
+  },
+  onPickDateRange: (range) {
+    print('Picked range: ${range.start} to ${range.end}');
+  },
+)
 ```
 
 ### Standalone `DateInputFormatter` Usage
@@ -304,12 +331,19 @@ the calendar dialog.
 
 ---
 
-## Testing
+## Testing & Accessibility
 
-`DatePickerFormField` exposes stable testing keys for automation:
+`DatePickerFormField` and `DateRangePickerFormField` expose stable testing keys
+and an optional `semanticId` parameter:
 
-- `DatePickerFormField.textInputKey`: Key for the date `TextFormField`.
-- `DatePickerFormField.launchDatePickerKey`: Key for the calendar picker launcher icon button.
+- `DatePickerFormField.textInputKey` / `DatePickerFormField.launchDatePickerKey`
+- `DateRangePickerFormField.textInputKey` / `DateRangePickerFormField.launchDateRangePickerKey`
+- `semanticId`: When provided, wraps the field in `SemanticField` (from
+  `saible_consulting_core`), setting `Semantics(container: true, identifier: semanticId, ...)`
+  and surfacing `decoration?.errorText` as the semantic validation hint. This
+  gives screen readers clear validation feedback, keeps Flutter Web `<input>`
+  elements stable during validation rebuilds, and provides deterministic
+  `identifier` locators for integration and E2E tests (e.g. Appium / Playwright).
 
 Example widget test:
 
@@ -328,18 +362,33 @@ await tester.pumpAndSettle();
 ## How this compares
 
 Alternative pub.dev packages, with their like counts, 30-day downloads and
-latest releases as of 1 October 2026:
+latest releases as of 3 December 2026:
 
 | Package | Likes | Downloads | Latest | Trade-offs |
 | --- | --: | --: | --- | --- |
-| [`date_field`](https://pub.dev/packages/date_field) | 139 | 905 | 7.0.0 (Sep 2026) | A well-maintained `DateTimeFormField` wrapping platform pickers (Material and Cupertino) with date, time or date-and-time modes. However, its value always comes from a picker dialog or sheet: there is no keyboard-first entry, no typed separator input, and no locale-driven input mask. |
+| [`date_field`](https://pub.dev/packages/date_field) | 139 | 3.04k | 7.0.0 (Sep 2026) | A well-maintained `DateTimeFormField` wrapping platform pickers (`material_ui` and `cupertino_ui`) with date, time or date-and-time modes. However, its value always comes from a picker dialog or sheet: there is no keyboard-first entry, no typed separator input, no locale-driven input mask, and no `DateRangePickerFormField`. |
 | Hand-rolled `TextFormField` + `showDatePicker` | - | - | - | Zero extra dependencies, but you implement adaptive platform indirection, locale masking, keyboard separator entry and backspacing, parsing, range clamping and the validation contract yourself. |
 
 Pick `date_picker_form_field` when you want `DD/MM/YYYY`-style keyboard entry driven
 by the active locale with typed separator support *and* adaptive platform calendar
 pickers (Material on Android/desktop, Cupertino on iOS/macOS, or custom providers)
-in the same field, with the parsed `DateTime` (or `null`) handed to your `Form`
-through `validator` and `onSaved`.
+for both single dates (`DatePickerFormField`) and date ranges
+(`DateRangePickerFormField`), with `semanticId` accessibility/E2E support and the
+parsed `DateTime` / `DateTimeRange` (or `null`) handed to your `Form` through
+`validator` and `onSaved`.
+
+---
+
+## Related Packages
+
+Part of the **Saible Consulting** Flutter form field suite:
+
+| Package | Description |
+| --- | --- |
+| [`date_picker_form_field`](https://pub.dev/packages/date_picker_form_field) | Locale-aware date & date-range form fields with adaptive Material/Cupertino pickers |
+| [`country_picker_form_field`](https://pub.dev/packages/country_picker_form_field) | Fuzzy-search country picker form field with 39-language support & Unicode flags |
+| [`phone_number_form_field`](https://pub.dev/packages/phone_number_form_field) | International E.164 phone number form field with as-you-type formatting |
+| [`saible_consulting_core`](https://pub.dev/packages/saible_consulting_core) | Shared ISO-3166 data, 39-language localizations & `SemanticField` |
 
 ---
 
