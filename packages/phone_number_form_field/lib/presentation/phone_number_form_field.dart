@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Presentation layer for [PhoneNumberFormField].
+library;
+
 import 'package:collection/collection.dart';
 import 'package:dlibphonenumber/dlibphonenumber.dart' hide Locale;
 import 'package:flutter/scheduler.dart';
@@ -214,6 +217,7 @@ class PhoneNumberFormField({
   this.include,
   this.exclude,
   this.filter,
+  this.semanticId,
 }) extends StatelessWidget {
   /// Creates a [PhoneNumberFormField].
   this {
@@ -308,19 +312,31 @@ class PhoneNumberFormField({
   /// may be invoked dozens of times per second.
   final bool Function(Iso3166Country)? filter;
 
+  /// Optional semantic identifier. When non-null, wraps the field in a
+  /// [SemanticField] with this `identifier`.
+  final String? semanticId;
+
   @override
-  Widget build(BuildContext context) => CountriesProvider(
-    include: include,
-    exclude: exclude,
-    child: _PhoneNumberField(
-      focusNode: focusNode,
-      initialValue: initialValue,
-      decoration: decoration,
-      onPhoneNumberChanged: onPhoneNumberChanged,
-      onFieldSubmitted: onFieldSubmitted,
-      validator: validator,
-      onSaved: onSaved,
-      filter: filter,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final child = CountriesProvider(
+      include: include,
+      exclude: exclude,
+      child: _PhoneNumberField(
+        focusNode: focusNode,
+        initialValue: initialValue,
+        decoration: decoration,
+        onPhoneNumberChanged: onPhoneNumberChanged,
+        onFieldSubmitted: onFieldSubmitted,
+        validator: validator,
+        onSaved: onSaved,
+        filter: filter,
+      ),
+    );
+    if (semanticId == null) return child;
+    return SemanticField(
+      identifier: semanticId,
+      message: decoration?.errorText,
+      child: child,
+    );
+  }
 }

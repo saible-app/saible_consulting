@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Real-time as-you-type phone number [TextInputFormatter].
+library;
+
 import 'package:dlibphonenumber/dlibphonenumber.dart';
 import 'package:flutter/services.dart';
 import 'package:phone_number_form_field/application/phone_util.dart';

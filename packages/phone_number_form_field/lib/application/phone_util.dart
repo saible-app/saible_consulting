@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Shared `PhoneNumberUtil` instance for phone number parsing and formatting.
+library;
+
 import 'package:dlibphonenumber/phone_number_util.dart';
 
 /// Singleton instance of [PhoneNumberUtil] used for phone number operations.

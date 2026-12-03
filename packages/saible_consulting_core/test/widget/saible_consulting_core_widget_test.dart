@@ -229,5 +229,39 @@ void main() {
         throwsAssertionError,
       );
     });
+
+    testWidgets('CountryFilterExtension.where filters countries, searchTerms, and phoneSearchTerms', (tester) async {
+      late Countries filtered;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: const [CountryLocalizations.delegate],
+          supportedLocales: CountryLocalizations.supportedLocales,
+          home: CountriesProvider(
+            child: Builder(
+              builder: (context) {
+                filtered = context.read<Countries>().where(
+                  context,
+                  (c) => c == Iso3166Country.unitedKingdom || c == Iso3166Country.france,
+                );
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        filtered.countries,
+        unorderedEquals([Iso3166Country.unitedKingdom, Iso3166Country.france]),
+      );
+      expect(
+        filtered.searchTerms.map((t) => t.item),
+        unorderedEquals([Iso3166Country.unitedKingdom, Iso3166Country.france]),
+      );
+      expect(
+        filtered.phoneSearchTerms.map((t) => t.item),
+        unorderedEquals([Iso3166Country.unitedKingdom, Iso3166Country.france]),
+      );
+    });
   });
 }

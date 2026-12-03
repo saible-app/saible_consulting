@@ -316,9 +316,19 @@ is underlined with a bottom border instead of a `Divider` widget.
 
 ---
 
-## Testing
+## Testing & Accessibility
 
-`CountryPickerFormField` exposes stable testing keys for automation:
+`CountryPickerFormField` exposes stable testing keys and an optional `semanticId`
+parameter for screen readers and integration/E2E tests:
+
+- `semanticId`: When provided, wraps the field in `SemanticField` (from
+  `saible_consulting_core`), setting `Semantics(container: true, identifier: semanticId, ...)`
+  and surfacing `decoration?.errorText` as the semantic validation hint. This
+  gives screen readers clear validation feedback, keeps Flutter Web `<input>`
+  elements stable during validation rebuilds, and provides deterministic
+  `identifier` locators for integration and E2E tests (e.g. Appium / Playwright).
+
+`CountryPickerFormField` also exposes stable testing keys for automation:
 
 - `CountryPickerFormField.countrySearchAnchorKey`: The `SearchAnchor` widget key.
 - `CountryPickerFormField.countrySearchBarKey`: The search entry `TextFormField` key.
@@ -338,19 +348,32 @@ await tester.pumpAndSettle();
 ## How this compares
 
 Alternative pub.dev packages, with their like counts, 30-day downloads and
-latest releases as of 1 October 2026:
+latest releases as of 3 December 2026:
 
 | Package | Likes | Downloads | Latest | Trade-offs |
 | --- | --: | --: | --- | --- |
-| [`country_code_picker`](https://pub.dev/packages/country_code_picker) | 930 | 102k | 3.4.1 (Oct 2025) | The most-used option, from a verified publisher: 70 localizations, favourites, filter lists and flag images. It is a selection button with a plain search box rather than a `TextFormField`-based form field, and its country data is not exposed as a standalone API. |
-| [`country_picker`](https://pub.dev/packages/country_picker) | 466 | 149k | 2.0.28 (Jun 2026) | A bottom-sheet `showCountryPicker()` function with favourites, exclude/filter lists and its own localized country names; not a form field, so validation state is wired up by hand. |
-| [`flutter_country_picker`](https://pub.dev/packages/flutter_country_picker) | 24 | 57 | 0.1.6 (Dec 2019) | Abandoned: no release since 2019. |
+| [`country_code_picker`](https://pub.dev/packages/country_code_picker) | 932 | 212k | 3.4.1 (Oct 2025) | The most-used option, from a verified publisher: 70 localizations, favourites, filter lists and flag images. It is a selection button with a plain search box rather than a `TextFormField`-based form field, and its country data is not exposed as a standalone API. |
+| [`country_picker`](https://pub.dev/packages/country_picker) | 466 | 227k | 2.0.28 (Jun 2026) | A bottom-sheet `showCountryPicker()` function with favourites, exclude/filter lists and its own localized country names; not a form field, so validation state is wired up by hand. |
+| [`flutter_country_picker`](https://pub.dev/packages/flutter_country_picker) | 24 | 74 | 0.1.6 (Dec 2019) | Abandoned: no release since 2019. |
 
 Pick `country_picker_form_field` when you want an inline field rather than a
 modal, typo-tolerant Jaro-Winkler search across names, ISO-2/ISO-3 codes, dial
 codes and aliases as the user types, `Form` validation out of the box, 39
-languages of country names, and Unicode flag emojis with no image assets to
-bundle.
+languages of country names, `semanticId` accessibility/E2E support, and Unicode
+flag emojis with no image assets to bundle.
+
+---
+
+## Related Packages
+
+Part of the **Saible Consulting** Flutter form field suite:
+
+| Package | Description |
+| --- | --- |
+| [`date_picker_form_field`](https://pub.dev/packages/date_picker_form_field) | Locale-aware date & date-range form fields with adaptive Material/Cupertino pickers |
+| [`country_picker_form_field`](https://pub.dev/packages/country_picker_form_field) | Fuzzy-search country picker form field with 39-language support & Unicode flags |
+| [`phone_number_form_field`](https://pub.dev/packages/phone_number_form_field) | International E.164 phone number form field with as-you-type formatting |
+| [`saible_consulting_core`](https://pub.dev/packages/saible_consulting_core) | Shared ISO-3166 data, 39-language localizations & `SemanticField` |
 
 ---
 

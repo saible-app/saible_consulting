@@ -68,3 +68,12 @@ final class PhoneNumberChanged({required this.value}) extends RegistrationFormEv
   /// The updated [PhoneNumberState].
   final PhoneNumberState value;
 }
+
+/// Event triggered when the user modifies the optional travel dates input.
+final class TravelDatesChanged({required this.value}) extends RegistrationFormEvent {
+  /// Creates a [TravelDatesChanged] event.
+  this;
+
+  /// The updated [DateRangeInputValue].
+  final DateRangeInputValue value;
+}

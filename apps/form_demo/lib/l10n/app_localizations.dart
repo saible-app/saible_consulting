@@ -144,6 +144,12 @@ abstract class AppLocalizations {
   /// **'Date of Birth'**
   String get dateOfBirthLabel;
 
+  /// No description provided for @travelDatesLabel.
+  ///
+  /// In en_GB, this message translates to:
+  /// **'Travel Dates (Optional)'**
+  String get travelDatesLabel;
+
   /// No description provided for @nationalityErrorRequired.
   ///
   /// In en_GB, this message translates to:
@@ -203,6 +209,12 @@ abstract class AppLocalizations {
   /// In en_GB, this message translates to:
   /// **'DoB'**
   String get dateOfBirthPrefix;
+
+  /// No description provided for @travelDatesPrefix.
+  ///
+  /// In en_GB, this message translates to:
+  /// **'Travel Dates'**
+  String get travelDatesPrefix;
 
   /// No description provided for @nationalityPrefix.
   ///

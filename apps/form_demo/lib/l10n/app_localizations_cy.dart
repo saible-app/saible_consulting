@@ -36,6 +36,9 @@ class AppLocalizationsCy extends AppLocalizations {
   String get dateOfBirthLabel => 'Dyddiad Geni';
 
   @override
+  String get travelDatesLabel => 'Dyddiadau Teithio (Dewisol)';
+
+  @override
   String get nationalityErrorRequired => 'Mae angen eich cenedligrwydd.';
 
   @override
@@ -64,6 +67,9 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get dateOfBirthPrefix => 'Dyddiad Geni';
+
+  @override
+  String get travelDatesPrefix => 'Dyddiadau Teithio';
 
   @override
   String get nationalityPrefix => 'Cenedligrwydd';

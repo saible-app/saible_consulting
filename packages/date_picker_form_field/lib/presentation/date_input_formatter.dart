@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Locale-aware [TextInputFormatter] for typed date input.
+library;
+
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import 'package:country_picker_form_field/country_picker_form_field.dart';
-import 'package:date_picker_form_field/presentation/date_picker_form_field.dart';
+import 'package:date_picker_form_field/date_picker_form_field.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:form_demo/application/country_input_state.dart';
 import 'package:form_demo/application/date_input_state.dart';
@@ -77,6 +77,28 @@ class const _DateOfBirthField() extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class const _TravelDatesField() extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final now = DateTime.now();
+    return ListTile(
+      title: DateRangePickerFormField(
+        firstDate: now,
+        lastDate: DateTime(now.year + 2, now.month, now.day),
+        decoration: InputDecoration(
+          labelText: l10n.travelDatesLabel,
+        ),
+        onDateRangeChanged: (input) {
+          context.read<RegistrationFormBloc>().add(
+            TravelDatesChanged(value: input),
+          );
+        },
+      ),
     );
   }
 }
@@ -185,6 +207,10 @@ class const _Actions() extends StatelessWidget {
     return BlocBuilder<RegistrationFormBloc, RegistrationFormState>(
       builder: (context, state) {
         void submitForm() {
+          final travelDates = state.travelDates;
+          final travelDatesLine = travelDates?.parsedDateRange != null
+              ? '\n${l10n.travelDatesPrefix}: ${travelDates!.rawText}'
+              : '';
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
@@ -192,7 +218,8 @@ class const _Actions() extends StatelessWidget {
                 '${l10n.dateOfBirthPrefix}: ${state.dateOfBirth.value.rawText}\n'
                 '${l10n.nationalityPrefix}: ${state.nationality.value?.tr(context)}\n'
                 '${l10n.countryOfResidencePrefix}: ${state.countryOfResidence.value?.tr(context)}\n'
-                '${l10n.phonePrefix}: ${state.phoneNumber.value.regionCode} ${state.phoneNumber.value.rawText}',
+                '${l10n.phonePrefix}: ${state.phoneNumber.value.regionCode} ${state.phoneNumber.value.rawText}'
+                '$travelDatesLine',
               ),
             ),
           );
@@ -240,6 +267,7 @@ class const _Form() extends StatelessWidget {
         _PrivacyBanner(),
         SizedBox(height: 24),
         _DateOfBirthField(),
+        _TravelDatesField(),
         _NationalityField(),
         _ResidenceField(),
         _PhoneNumberField(),

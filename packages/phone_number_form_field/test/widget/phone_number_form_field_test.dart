@@ -623,4 +623,22 @@ void main() {
       expect(suggestionCountries(tester), isNot(contains(Iso3166Country.france)));
     });
   });
+
+  testWidgets('wraps in SemanticField when semanticId is provided', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: SaibleLocalizations.localizationsDelegates,
+        supportedLocales: SaibleLocalizations.supportedLocales,
+        home: Scaffold(
+          body: PhoneNumberFormField(
+            semanticId: 'phone_field',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final semantics = tester.getSemantics(find.byType(PhoneNumberFormField));
+    expect(semantics.identifier, 'phone_field');
+  });
 }

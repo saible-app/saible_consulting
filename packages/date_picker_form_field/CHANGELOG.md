@@ -1,3 +1,14 @@
+## 1.1.0
+
+* Added `DateRangePickerFormField`, `DateRangeInputFormatter`, and adaptive
+  Material/Cupertino date range picker support (`AdaptiveDateRangePicker`,
+  `AdaptiveMaterialDateRangePicker`, `AdaptiveCupertinoDateRangePicker`,
+  `AdaptiveDateRangePickerProvider`).
+* Added optional `semanticId` parameter to `DatePickerFormField` and
+  `DateRangePickerFormField`, wrapping the field in `SemanticField` when provided.
+* Added missing library-level and `AdaptiveDatePicker.show` dartdoc comments.
+* Bumped version to `1.1.0` and `saible_consulting_core` constraint to `^1.1.0`.
+
 ## 1.0.6
 
 * Bumped version to `1.0.6` across the Saible Consulting package suite.

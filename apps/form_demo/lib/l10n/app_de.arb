@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "Geburtsdatum",
+  "travelDatesLabel": "Reisedaten (Optional)",
   "nationalityErrorRequired": "Ihre Staatsangehörigkeit ist erforderlich.",
   "nationalityLabel": "Staatsangehörigkeit",
   "countryOfResidenceErrorRequired": "Ihr Wohnsitzland ist erforderlich.",
@@ -27,6 +28,7 @@
   "submitButton": "Demo-Formular absenden",
   "formValidated": "Formular validiert!",
   "dateOfBirthPrefix": "Geburtsdatum",
+  "travelDatesPrefix": "Reisedaten",
   "nationalityPrefix": "Staatsangehörigkeit",
   "countryOfResidencePrefix": "Wohnsitzland",
   "phonePrefix": "Telefon",

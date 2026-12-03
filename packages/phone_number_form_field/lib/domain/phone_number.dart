@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Domain models and formatting extensions for phone numbers.
+library;
+
 import 'package:dlibphonenumber/dlibphonenumber.dart';
 import 'package:phone_number_form_field/application/phone_util.dart';
 import 'package:saible_consulting_core/saible_consulting_core.dart';

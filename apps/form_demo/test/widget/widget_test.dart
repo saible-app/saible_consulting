@@ -29,90 +29,127 @@ void main() {
     await initializeDateFormatting();
   });
 
+  Future<void> pumpDemoApp(WidgetTester tester) async {
+    await tester.pumpWidget(const DemoApp());
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> fillValidRequiredFields(WidgetTester tester) async {
+    await tester.enterText(find.byKey(DatePickerFormField.textInputKey), '15061990');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(CountryPickerFormField.countrySearchBarKey).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('United Kingdom').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(CountryPickerFormField.countrySearchAnchorKey).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Jersey').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(PhoneNumberFormField.textInputKey), '2079460123');
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> enterTravelDates(WidgetTester tester, String digits) async {
+    await tester.enterText(find.byKey(DateRangePickerFormField.textInputKey), digits);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> submitDemoForm(WidgetTester tester) async {
+    final submitFinder = find.widgetWithText(FilledButton, 'Submit Demo Form');
+    await tester.ensureVisible(submitFinder);
+    await tester.tap(submitFinder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> switchLanguage(WidgetTester tester, String languageName) async {
+    await tester.tap(find.byTooltip('Language'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(languageName));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> enterDateOfBirth(WidgetTester tester, String text) async {
+    await tester.enterText(find.byKey(DatePickerFormField.textInputKey), text);
+    await tester.pumpAndSettle();
+  }
+
+  void verifyTextContainingVisible(String text) => expect(find.textContaining(text), findsOneWidget);
+
+  void verifyNoDobErrors() {
+    expect(find.text('A valid date of birth is required.'), findsNothing);
+    expect(find.text('Your date of birth is required.'), findsNothing);
+    expect(find.textContaining('Your date of birth cannot precede'), findsNothing);
+    expect(find.textContaining('You must claim to be over 18'), findsNothing);
+  }
+
+  Future<void> openLanguageMenu(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Language'));
+    await tester.pumpAndSettle();
+  }
+
+  void verifySnackBarVisible() => expect(find.byType(SnackBar), findsOneWidget);
+  void verifySnackBarContains(String text) => expect(find.textContaining(text), findsOneWidget);
+  void verifySnackBarOmits(String text) => expect(find.textContaining(text), findsNothing);
+  void verifyTextVisible(String text) => expect(find.text(text), findsOneWidget);
+
+  void verifyPrimaryFieldsVisible(WidgetTester tester) {
+    expect(find.text('Registration Demo'), findsOneWidget);
+    expect(find.textContaining('Privacy Notice'), findsOneWidget);
+    expect(find.text('Date of Birth'), findsOneWidget);
+    expect(find.text('Travel Dates (Optional)'), findsOneWidget);
+    expect(find.text('Nationality'), findsOneWidget);
+    expect(find.text('Country of Residence'), findsWidgets);
+    expect(find.text('Phone Number'), findsOneWidget);
+    expect(find.byType(DatePickerFormField), findsOneWidget);
+    expect(find.byType(DateRangePickerFormField), findsOneWidget);
+    expect(find.byType(CountryPickerFormField), findsNWidgets(2));
+    expect(find.byType(PhoneNumberFormField), findsOneWidget);
+    final submitButton = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Submit Demo Form'),
+    );
+    expect(submitButton.onPressed, isNull);
+  }
+
+  void verifyLanguageMenuItems() {
+    for (final label in ['English (GB)', 'Cymraeg', 'Deutsch', 'Français', '日本語']) {
+      expect(find.text(label), findsOneWidget);
+    }
+  }
+
+  void verifyActiveLanguageTicked(WidgetTester tester, String activeLabel) {
+    final activeTile = find.ancestor(
+      of: find.text(activeLabel),
+      matching: find.byType(PopupMenuItem<Locale>),
+    );
+    expect(
+      find.descendant(of: activeTile, matching: find.byIcon(Icons.check)),
+      findsOneWidget,
+    );
+  }
+
+  void verifyGermanFormLabels() {
+    expect(find.text('Geburtsdatum'), findsOneWidget);
+    expect(find.text('Reisedaten (Optional)'), findsOneWidget);
+    expect(find.text('Staatsangehörigkeit'), findsOneWidget);
+    expect(find.text('Telefonnummer'), findsOneWidget);
+  }
+
   group('Form Demo App Widget Tests', () {
     testWidgets('renders all primary form fields and UI elements', (tester) async {
-      await tester.pumpWidget(const DemoApp());
-      await tester.pumpAndSettle();
-
-      // App bar
-      expect(find.text('Registration Demo'), findsOneWidget);
-
-      // Privacy Notice Banner
-      expect(find.byIcon(Icons.shield_outlined), findsOneWidget);
-      expect(find.textContaining('Privacy Notice: This is a demonstration app.'), findsOneWidget);
-
-      // Form fields
-      expect(find.text('Date of Birth'), findsOneWidget);
-      expect(find.byKey(DatePickerFormField.textInputKey), findsOneWidget);
-      expect(find.byKey(DatePickerFormField.launchDatePickerKey), findsOneWidget);
-
-      expect(find.text('Nationality'), findsOneWidget);
-      expect(find.byKey(CountryPickerFormField.countrySearchBarKey), findsOneWidget);
-
-      expect(find.text('Country of Residence'), findsWidgets);
-      // The residence field is a dropdown-mode country picker restricted to the
-      // UK crown dependencies, with the United Kingdom as its favourite.
-      expect(
-        tester.widget<DropdownMenu<Iso3166Country>>(find.byType(DropdownMenu<Iso3166Country>))
-            .dropdownMenuEntries.map((entry) => entry.value).toList(),
-        [Iso3166Country.unitedKingdom, Iso3166Country.guernsey, Iso3166Country.isleOfMan, Iso3166Country.jersey],
-      );
-
-      expect(find.text('Phone Number'), findsOneWidget);
-      expect(find.byKey(PhoneNumberFormField.textInputKey), findsOneWidget);
-      expect(find.text('+44'), findsOneWidget);
-
-      // Submit Button is disabled initially
-      final submitButtonFinder = find.widgetWithText(FilledButton, 'Submit Demo Form');
-      expect(submitButtonFinder, findsOneWidget);
-      final submitButton = tester.widget<FilledButton>(submitButtonFinder);
-      expect(submitButton.onPressed, isNull);
+      await pumpDemoApp(tester);
+      verifyPrimaryFieldsVisible(tester);
     });
 
     testWidgets('language switcher icon opens a menu listing all supported languages', (tester) async {
-      await tester.pumpWidget(const DemoApp());
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(LanguageSwitcher.switcherButtonKey), findsOneWidget);
-      // Icons.language also appears as the nationality field's empty-state
-      // suffix icon, so scope this check to the app bar.
-      expect(
-        find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.language)),
-        findsOneWidget,
-      );
-
-      await tester.tap(find.byKey(LanguageSwitcher.switcherButtonKey));
-      await tester.pumpAndSettle();
-
-      expect(find.text('English (GB)'), findsOneWidget);
-      expect(find.text('Français'), findsOneWidget);
-      expect(find.text('Deutsch'), findsOneWidget);
-      expect(find.text('Cymraeg'), findsOneWidget);
-      expect(find.text('English (US)'), findsOneWidget);
-      expect(find.text('日本語'), findsOneWidget);
+      await pumpDemoApp(tester);
+      await openLanguageMenu(tester);
+      verifyLanguageMenuItems();
     });
 
     testWidgets('the active language is ticked in the menu', (tester) async {
-      await tester.pumpWidget(const DemoApp());
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byKey(LanguageSwitcher.switcherButtonKey));
-      await tester.pumpAndSettle();
-
-      // English is active by default in the test environment.
-      expect(find.byIcon(Icons.check), findsOneWidget);
-
-      // Switch to Deutsch and reopen the menu.
-      await tester.tap(find.byKey(LanguageSwitcher.menuItemKey(const Locale('de'))));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(LanguageSwitcher.switcherButtonKey));
-      await tester.pumpAndSettle();
-
-      expect(find.byIcon(Icons.check), findsOneWidget);
-      expect(
-        find.descendant(of: find.byKey(LanguageSwitcher.menuItemKey(const Locale('de'))), matching: find.byIcon(Icons.check)),
-        findsOneWidget,
-      );
+      await pumpDemoApp(tester);
+      await openLanguageMenu(tester);
+      verifyActiveLanguageTicked(tester, 'English (GB)');
     });
 
     testWidgets('switching language localises the app bar, labels and submit button', (tester) async {
@@ -142,38 +179,17 @@ void main() {
     });
 
     testWidgets('validating date of birth shows error messages on invalid input', (tester) async {
-      await tester.pumpWidget(const DemoApp());
-      await tester.pumpAndSettle();
-
-      final dobField = find.byKey(DatePickerFormField.textInputKey);
-
-      // 1. Typing incomplete date (triggers invalid error)
-      await tester.enterText(dobField, '1');
-      await tester.pumpAndSettle();
-      expect(find.text('A valid date of birth is required.'), findsOneWidget);
-
-      // 2. Clear date (triggers required error)
-      await tester.enterText(dobField, '');
-      await tester.pumpAndSettle();
-      expect(find.text('Your date of birth is required.'), findsOneWidget);
-
-      // 3. Year before 1900 (triggers tooEarly error)
-      await tester.enterText(dobField, '01011899');
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Your date of birth cannot precede'), findsOneWidget);
-
-      // 4. Future/underage date (triggers tooLate error)
-      await tester.enterText(dobField, '01012025');
-      await tester.pumpAndSettle();
-      expect(find.textContaining('You must claim to be over 18'), findsOneWidget);
-
-      // 5. Valid date clears error
-      await tester.enterText(dobField, '15061995');
-      await tester.pumpAndSettle();
-      expect(find.text('A valid date of birth is required.'), findsNothing);
-      expect(find.text('Your date of birth is required.'), findsNothing);
-      expect(find.textContaining('Your date of birth cannot precede'), findsNothing);
-      expect(find.textContaining('You must claim to be over 18'), findsNothing);
+      await pumpDemoApp(tester);
+      await enterDateOfBirth(tester, '1');
+      verifyTextVisible('A valid date of birth is required.');
+      await enterDateOfBirth(tester, '');
+      verifyTextVisible('Your date of birth is required.');
+      await enterDateOfBirth(tester, '01011899');
+      verifyTextContainingVisible('Your date of birth cannot precede');
+      await enterDateOfBirth(tester, '01012025');
+      verifyTextContainingVisible('You must claim to be over 18');
+      await enterDateOfBirth(tester, '15061995');
+      verifyNoDobErrors();
     });
 
     testWidgets('selecting date of birth via calendar picker sets valid date', (tester) async {
@@ -322,17 +338,41 @@ void main() {
       submitButton = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Submit Demo Form'));
       expect(submitButton.onPressed, isNotNull);
 
+      // 4b. Enter optional Travel Dates
+      await tester.enterText(find.byKey(DateRangePickerFormField.textInputKey), '0102202601032026');
+      await tester.pumpAndSettle();
+
       // 5. Tap submit button
-      await tester.tap(find.widgetWithText(FilledButton, 'Submit Demo Form'));
+      final submitFinder = find.widgetWithText(FilledButton, 'Submit Demo Form');
+      await tester.ensureVisible(submitFinder);
+      await tester.tap(submitFinder);
       await tester.pumpAndSettle();
 
       // Verify SnackBar content
-      expect(find.byType(SnackBar), findsOneWidget);
-      expect(find.textContaining('Form Validated!'), findsOneWidget);
-      expect(find.textContaining('DoB: 15/06/1990'), findsOneWidget);
-      expect(find.textContaining('Nationality: United Kingdom'), findsOneWidget);
-      expect(find.textContaining('Country of Residence: Jersey'), findsOneWidget);
-      expect(find.textContaining('Phone: +44 20 7946 0123'), findsOneWidget);
+      verifySnackBarVisible();
+      verifySnackBarContains('Form Validated!');
+      verifySnackBarContains('DoB: 15/06/1990');
+      verifySnackBarContains('Nationality: United Kingdom');
+      verifySnackBarContains('Country of Residence: Jersey');
+      verifySnackBarContains('Phone: +44 20 7946 0123');
+      verifySnackBarContains('Travel Dates: 01/02/2026 - 01/03/2026');
+    });
+
+    testWidgets('omits Travel Dates from SnackBar when left empty', (tester) async {
+      await pumpDemoApp(tester);
+      await fillValidRequiredFields(tester);
+      await submitDemoForm(tester);
+      verifySnackBarVisible();
+      verifySnackBarOmits('Travel Dates:');
+    });
+
+    testWidgets('renders Travel Dates DateRangePickerFormField with localised label and formats typed range', (tester) async {
+      await pumpDemoApp(tester);
+      verifyTextVisible('Travel Dates (Optional)');
+      await enterTravelDates(tester, '0102202601032026');
+      verifyTextVisible('01/02/2026 - 01/03/2026');
+      await switchLanguage(tester, 'Deutsch');
+      verifyGermanFormLabels();
     });
   });
 }

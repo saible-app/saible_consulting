@@ -12,5 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// A form field widget for selecting a country with fuzzy search and
+/// favourites support.
+library;
+
+export 'package:saible_consulting_core/saible_consulting_core.dart'
+    show CountryLocalizations, SaibleLocalizations;
+
 export 'application/country_picker_mode.dart';
 export 'presentation/country_picker_form_field.dart';

@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "Dyddiad Geni",
+  "travelDatesLabel": "Dyddiadau Teithio (Dewisol)",
   "nationalityErrorRequired": "Mae angen eich cenedligrwydd.",
   "nationalityLabel": "Cenedligrwydd",
   "countryOfResidenceErrorRequired": "Mae angen eich gwlad breswyl.",
@@ -27,6 +28,7 @@
   "submitButton": "Cyflwyno'r Ffurflen Ddemo",
   "formValidated": "Ffurflen wedi'i ddilysu!",
   "dateOfBirthPrefix": "Dyddiad Geni",
+  "travelDatesPrefix": "Dyddiadau Teithio",
   "nationalityPrefix": "Cenedligrwydd",
   "countryOfResidencePrefix": "Gwlad Breswyl",
   "phonePrefix": "Ffôn",

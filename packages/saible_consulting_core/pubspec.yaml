@@ -1,6 +1,6 @@
 name: saible_consulting_core
 description: "Country data, fuzzy search and 40 locales shared by the saible_consulting form field packages"
-version: 1.0.6
+version: 1.1.0
 repository: https://github.com/saible-app/saible_consulting
 issue_tracker: https://github.com/saible-app/saible_consulting/issues
 
@@ -16,6 +16,7 @@ environment:
   flutter: ">=3.47.0"
 
 dependencies:
+  cupertino_ui: ^1.1.7
   flutter:
     sdk: flutter
   # Required by the generated `l10n/app_localizations.dart`, which imports

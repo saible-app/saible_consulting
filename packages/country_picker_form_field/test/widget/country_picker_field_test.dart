@@ -79,21 +79,55 @@ void main() {
     );
   }
 
+  Future<void> pumpCountryPicker(
+    WidgetTester tester, {
+    void Function(Iso3166Country)? onCountryPicked,
+    Iso3166Country? initial,
+    List<Iso3166Country>? favorites,
+    String labelText = 'Country',
+    String? hintText,
+    Locale locale = const Locale('en', 'GB'),
+    FocusNode? focusNode,
+    CountryPickerMode mode = CountryPickerMode.searchAnchor,
+    List<Iso3166Country>? include,
+    List<Iso3166Country>? exclude,
+    bool Function(Iso3166Country)? filter,
+    String? semanticId,
+  }) async {
+    await tester.pumpWidget(
+      buildTestWidget(
+        onCountryPicked: onCountryPicked ?? (_) {},
+        initial: initial,
+        favorites: favorites,
+        labelText: labelText,
+        hintText: hintText,
+        locale: locale,
+        focusNode: focusNode,
+        mode: mode,
+        include: include,
+        exclude: exclude,
+        filter: filter,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  void verifyTextPresent(String text) => expect(find.text(text), findsOneWidget);
+  void verifyIconPresent(IconData icon) => expect(find.byIcon(icon), findsOneWidget);
+  void verifyNoFlagIcon() => expect(find.byType(FlagIcon), findsNothing);
+
+  void verifySemanticIdentifier(WidgetTester tester, String expected) {
+    final semantics = tester.getSemantics(find.byType(CountryPickerFormField));
+    expect(semantics.identifier, expected);
+  }
+
   group('CountryPicker', () {
     testWidgets('renders properly with labelText, hintText, and default icon when initial is null', (tester) async {
-      await tester.pumpWidget(
-        buildTestWidget(
-          labelText: 'Country of Residence',
-          hintText: 'Select country',
-          onCountryPicked: (_) {},
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Country of Residence'), findsOneWidget);
-      expect(find.text('Select country'), findsOneWidget);
-      expect(find.byIcon(Icons.language), findsOneWidget);
-      expect(find.byType(FlagIcon), findsNothing);
+      await pumpCountryPicker(tester, labelText: 'Country of Residence', hintText: 'Select country');
+      verifyTextPresent('Country of Residence');
+      verifyTextPresent('Select country');
+      verifyIconPresent(Icons.language);
+      verifyNoFlagIcon();
     });
     testWidgets('renders properly when decoration is omitted', (tester) async {
       final saibleLoc = lookupCountryLocalizations(const Locale('en', 'GB'));
@@ -994,5 +1028,22 @@ void main() {
           .dropdownMenuEntries;
       expect(entries.where(hasFavoritesDivider).map((entry) => entry.value), [Iso3166Country.zimbabwe]);
     });
+  });
+
+  testWidgets('wraps in SemanticField when semanticId is provided', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: SaibleLocalizations.localizationsDelegates,
+        supportedLocales: SaibleLocalizations.supportedLocales,
+        home: Scaffold(
+          body: CountryPickerFormField(
+            semanticId: 'nationality_field',
+            onCountryPicked: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    verifySemanticIdentifier(tester, 'nationality_field');
   });
 }

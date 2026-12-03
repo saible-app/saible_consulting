@@ -1,3 +1,12 @@
+## 1.1.0
+
+* Re-exported `CountryLocalizations` and `SaibleLocalizations` from
+  `phone_number_form_field.dart`.
+* Added optional `semanticId` parameter to `PhoneNumberFormField`, wrapping
+  the field in `SemanticField` when provided.
+* Added missing library-level dartdoc comments.
+* Bumped version to `1.1.0` and `saible_consulting_core` constraint to `^1.1.0`.
+
 ## 1.0.6
 
 * Bumped version to `1.0.6` across the Saible Consulting package suite.

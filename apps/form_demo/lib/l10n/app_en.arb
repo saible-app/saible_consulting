@@ -17,6 +17,7 @@
     }
   },
   "dateOfBirthLabel": "Date of Birth",
+  "travelDatesLabel": "Travel Dates (Optional)",
   "nationalityErrorRequired": "Your nationality is required.",
   "nationalityLabel": "Nationality",
   "countryOfResidenceErrorRequired": "Your country of residence is required.",
@@ -27,6 +28,7 @@
   "submitButton": "Submit Demo Form",
   "formValidated": "Form Validated!",
   "dateOfBirthPrefix": "DoB",
+  "travelDatesPrefix": "Travel Dates",
   "nationalityPrefix": "Nationality",
   "countryOfResidencePrefix": "Country of Residence",
   "phonePrefix": "Phone",

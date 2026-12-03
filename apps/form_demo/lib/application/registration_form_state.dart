@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:date_picker_form_field/date_picker_form_field.dart';
 import 'package:form_demo/application/country_input_state.dart';
 import 'package:form_demo/application/date_input_state.dart';
 import 'package:form_demo/application/phone_number_input_state.dart';
@@ -28,6 +29,7 @@ final class const RegistrationFormState._({
   this.nationality = const CountryInputState.pure(),
   this.countryOfResidence = const CountryInputState.pure(),
   this.phoneNumber = const PhoneNumberInputState.pure(),
+  this.travelDates,
 }) {
   /// The validation and value state for date of birth.
   final DateInputState dateOfBirth;
@@ -40,6 +42,9 @@ final class const RegistrationFormState._({
 
   /// The validation and value state for phone number.
   final PhoneNumberInputState phoneNumber;
+
+  /// The optional travel dates input value.
+  final DateRangeInputValue? travelDates;
 
   /// Creates an initial [RegistrationFormState] with default pure inputs.
   const RegistrationFormState.initial() : this._();
@@ -65,10 +70,12 @@ final class const RegistrationFormState._({
     CountryInputState? nationality,
     CountryInputState? countryOfResidence,
     PhoneNumberInputState? phoneNumber,
+    DateRangeInputValue? travelDates,
   }) => RegistrationFormState._(
     dateOfBirth: dateOfBirth ?? this.dateOfBirth,
     nationality: nationality ?? this.nationality,
     countryOfResidence: countryOfResidence ?? this.countryOfResidence,
     phoneNumber: phoneNumber ?? this.phoneNumber,
+    travelDates: travelDates ?? this.travelDates,
   );
 }

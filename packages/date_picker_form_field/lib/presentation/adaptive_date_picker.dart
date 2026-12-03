@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+/// Abstract interface for platform-adaptive date pickers.
+library;
+
 import 'package:flutter/widgets.dart';
 
 /// An adaptive date picker that uses Cupertino styling in MacOS and iOS platforms, and Material styling in others
@@ -19,7 +22,14 @@ abstract class const AdaptiveDatePicker() {
   /// Creates an [AdaptiveDatePicker].
   this;
 
-  /// 
+  /// Displays the date picker UI and resolves with the selected [DateTime],
+  /// or `null` if the user cancels.
+  ///
+  /// - [context]: The build context used to display the picker overlay/dialog.
+  /// - [helpText]: Optional header/title text shown in the picker.
+  /// - [initialDate]: The date initially highlighted when the picker opens.
+  /// - [firstDate]: The earliest selectable date.
+  /// - [lastDate]: The latest selectable date.
   Future<DateTime?> show({
     required BuildContext context,
     String? helpText,
