@@ -112,25 +112,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openCountrySearch(WidgetTester tester) async {
-    await tester.tap(find.byKey(CountryPickerFormField.countrySearchBarKey));
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> searchCountry(WidgetTester tester, String query) async {
-    await tester.enterText(find.byType(TextField).last, query);
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> selectCountrySuggestion(WidgetTester tester, Iso3166Country country) async {
-    await tester.tap(find.byKey(Key('countryPicker_country_${country.alpha2}')));
-    await tester.pumpAndSettle();
-  }
-
   void verifyTextPresent(String text) => expect(find.text(text), findsOneWidget);
   void verifyIconPresent(IconData icon) => expect(find.byIcon(icon), findsOneWidget);
   void verifyNoFlagIcon() => expect(find.byType(FlagIcon), findsNothing);
-  void verifyFlagIconPresent() => expect(find.byType(FlagIcon), findsOneWidget);
 
   void verifySemanticIdentifier(WidgetTester tester, String expected) {
     final semantics = tester.getSemantics(find.byType(CountryPickerFormField));

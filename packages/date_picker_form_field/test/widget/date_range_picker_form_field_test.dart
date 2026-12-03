@@ -78,63 +78,12 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> openDateRangePicker(WidgetTester tester) async {
-    await tester.tap(find.byKey(DateRangePickerFormField.launchDateRangePickerKey));
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> tapCupertinoCancel(WidgetTester tester) async {
-    await tester.tap(find.byKey(AdaptiveCupertinoDateRangePicker.cancelButtonKey));
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> tapCupertinoDone(WidgetTester tester) async {
-    await tester.tap(find.byKey(AdaptiveCupertinoDateRangePicker.doneButtonKey));
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> closeMaterialRangePicker(WidgetTester tester) async {
-    await tester.tap(find.byIcon(Icons.close));
-    await tester.pumpAndSettle();
-  }
-
   void verifyFormattedRangeText(String expected) => expect(find.text(expected), findsOneWidget);
-
-  void verifyRangeHintText(WidgetTester tester, String expected) {
-    final textField = tester.widget<TextField>(find.descendant(
-      of: find.byKey(DateRangePickerFormField.textInputKey),
-      matching: find.byType(TextField),
-    ));
-    expect(textField.decoration?.hintText, expected);
-  }
 
   void verifySemanticIdentifier(WidgetTester tester, String expected) {
     final semantics = tester.getSemantics(find.byType(DateRangePickerFormField));
     expect(semantics.identifier, expected);
   }
-
-  Future<void> dragCupertinoPicker(WidgetTester tester) async {
-    await tester.drag(find.byType(CupertinoDatePicker), const Offset(0, -40));
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> tapCupertinoEndpoint(WidgetTester tester, String label) async {
-    await tester.tap(find.text(label));
-    await tester.pumpAndSettle();
-  }
-
-  void verifyLatestDateRange(
-    DateRangeInputValue? value, {
-    String? expectedRawText,
-    DateTimeRange? expectedRange,
-  }) {
-    if (expectedRawText != null) expect(value?.rawText, expectedRawText);
-    expect(value?.parsedDateRange, expectedRange);
-  }
-
-  void verifyDialogVisible(Type dialogType) => expect(find.byType(dialogType), findsOneWidget);
-
-  void verifyPickedRange(DateTimeRange? actual, DateTimeRange? expected) => expect(actual, expected);
 
   group('DateRangePickerFormField', () {
     testWidgets('typing 0102202601032026 in en-GB formats as 01/02/2026 - 01/03/2026 and emits DateTimeRange', (tester) async {
