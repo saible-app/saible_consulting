@@ -38,5 +38,9 @@ final class AdaptiveMaterialDateRangePicker() extends AdaptiveDateRangePicker {
     firstDate: firstDate,
     lastDate: lastDate,
     initialEntryMode: DatePickerEntryMode.calendarOnly,
+    builder: (context, child) => Theme(
+      data: Theme.of(context).copyWith(textButtonTheme: const TextButtonThemeData()),
+      child: child!,
+    ),
   );
 }

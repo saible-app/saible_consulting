@@ -69,6 +69,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dateOfBirthPrefix => 'DoB';
 
   @override
+  String get travelDatesPrefix => 'Travel Dates';
+
+  @override
   String get nationalityPrefix => 'Nationality';
 
   @override
@@ -143,6 +146,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get dateOfBirthPrefix => 'DoB';
+
+  @override
+  String get travelDatesPrefix => 'Travel Dates';
 
   @override
   String get nationalityPrefix => 'Nationality';

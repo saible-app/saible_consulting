@@ -90,6 +90,11 @@ class DateRangeInputFormatter({
     return _DatePattern(parts: parts, separator: sep);
   }
 
+  bool _isSeparator(String char) {
+    if (char == _pattern.separator || char == separator) return true;
+    return char == '/' || char == '.' || char == '-' || char == ' ' || char == ',';
+  }
+
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
     final isDeleting = newValue.text.length < oldValue.text.length &&
@@ -111,22 +116,66 @@ class DateRangeInputFormatter({
       );
     }
 
-    // Extract all ASCII digits (up to 16: 8 for start date, 8 for end date).
-    final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
-    final clampedDigits = digits.length > 16 ? digits.substring(0, 16) : digits;
+    final buffer = StringBuffer();
+    int partIdx = 0;
+    final currentPartDigits = StringBuffer();
+    bool rangeSeparatorWritten = false;
 
-    final startDigits = clampedDigits.length > 8
-        ? clampedDigits.substring(0, 8)
-        : clampedDigits;
-    final endDigits = clampedDigits.length > 8
-        ? clampedDigits.substring(8)
-        : '';
+    void commitCurrentPart({required bool addSeparator}) {
+      if (currentPartDigits.isEmpty) return;
+      final part = _pattern.parts[partIdx % 3];
+      String digits = currentPartDigits.toString();
+      if (addSeparator && digits.length == 1 && (part == _DatePart.day || part == _DatePart.month)) {
+        digits = '0$digits';
+      }
+      buffer.write(digits);
+      if (partIdx == 2) {
+        if (addSeparator) {
+          buffer.write(_rangeSeparator);
+          rangeSeparatorWritten = true;
+        }
+      } else if (addSeparator && partIdx < 5) {
+        buffer.write(_pattern.separator);
+      }
+      currentPartDigits.clear();
+      partIdx++;
+    }
 
-    final buffer = StringBuffer(_formatSingleDate(startDigits));
-    if (startDigits.length == 8 && endDigits.isNotEmpty) {
-      buffer
-        ..write(_rangeSeparator)
-        ..write(_formatSingleDate(endDigits));
+    for (int i = 0; i < newValue.text.length; i++) {
+      if (partIdx >= 6) break;
+      final char = newValue.text[i];
+      final isDigit = char.codeUnitAt(0) >= 48 && char.codeUnitAt(0) <= 57;
+
+      if (isDigit) {
+        if (partIdx == 3 && !rangeSeparatorWritten) {
+          buffer.write(_rangeSeparator);
+          rangeSeparatorWritten = true;
+        }
+        final part = _pattern.parts[partIdx % 3];
+        final maxDigits = part == _DatePart.year ? 4 : 2;
+        if (currentPartDigits.length == maxDigits) {
+          commitCurrentPart(addSeparator: true);
+          if (partIdx < 6) {
+            currentPartDigits.write(char);
+          }
+        } else {
+          currentPartDigits.write(char);
+        }
+      } else if (_isSeparator(char)) {
+        if (currentPartDigits.isNotEmpty) {
+          commitCurrentPart(addSeparator: true);
+        } else if (partIdx == 3 && !rangeSeparatorWritten) {
+          buffer.write(_rangeSeparator);
+          rangeSeparatorWritten = true;
+        }
+      }
+    }
+
+    if (currentPartDigits.isNotEmpty && partIdx < 6) {
+      final part = _pattern.parts[partIdx % 3];
+      final maxDigits = part == _DatePart.year ? 4 : 2;
+      final completedStartYear = partIdx == 2 && currentPartDigits.length == maxDigits;
+      commitCurrentPart(addSeparator: completedStartYear);
     }
 
     final formatted = buffer.toString();
@@ -134,20 +183,5 @@ class DateRangeInputFormatter({
       text: formatted,
       selection: TextSelection.collapsed(offset: formatted.length),
     );
-  }
-
-  String _formatSingleDate(String digits) {
-    final buffer = StringBuffer();
-    int idx = 0;
-    for (int partIdx = 0; partIdx < _pattern.parts.length && idx < digits.length; partIdx++) {
-      final maxDigits = _pattern.parts[partIdx] == _DatePart.year ? 4 : 2;
-      final take = (digits.length - idx).clamp(0, maxDigits);
-      buffer.write(digits.substring(idx, idx + take));
-      idx += take;
-      if (take == maxDigits && partIdx < _pattern.parts.length - 1 && idx < digits.length) {
-        buffer.write(_pattern.separator);
-      }
-    }
-    return buffer.toString();
   }
 }

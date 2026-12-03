@@ -69,6 +69,9 @@ class AppLocalizationsCy extends AppLocalizations {
   String get dateOfBirthPrefix => 'Dyddiad Geni';
 
   @override
+  String get travelDatesPrefix => 'Dyddiadau Teithio';
+
+  @override
   String get nationalityPrefix => 'Cenedligrwydd';
 
   @override

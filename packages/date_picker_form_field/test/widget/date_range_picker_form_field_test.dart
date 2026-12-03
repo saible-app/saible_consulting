@@ -225,6 +225,64 @@ void main() {
       expect(afterDateSep.text, '01');
     });
 
+    test('DateRangeInputFormatter supports typing forward slashes and re-adding deleted range separator', () {
+      final formatter = DateRangeInputFormatter();
+
+      expect(
+        formatter.formatEditUpdate(TextEditingValue.empty, const TextEditingValue(text: '/')).text,
+        '',
+      );
+      expect(
+        formatter.formatEditUpdate(const TextEditingValue(text: '1'), const TextEditingValue(text: '1/')).text,
+        '01/',
+      );
+      expect(
+        formatter.formatEditUpdate(const TextEditingValue(text: '01/2'), const TextEditingValue(text: '01/2/')).text,
+        '01/02/',
+      );
+      expect(
+        formatter.formatEditUpdate(const TextEditingValue(text: '01/02/202'), const TextEditingValue(text: '01/02/2026')).text,
+        '01/02/2026 - ',
+      );
+
+      // Delete the range separator, then type '/' to re-add it
+      final afterDelete = formatter.formatEditUpdate(
+        const TextEditingValue(text: '01/02/2026 - '),
+        const TextEditingValue(text: '01/02/2026 -'),
+      );
+      expect(afterDelete.text, '01/02/2026');
+
+      final afterReAdd = formatter.formatEditUpdate(
+        const TextEditingValue(text: '01/02/2026'),
+        const TextEditingValue(text: '01/02/2026/'),
+      );
+      expect(afterReAdd.text, '01/02/2026 - ');
+
+      // Continue typing end date with single-digit slashes
+      expect(
+        formatter.formatEditUpdate(const TextEditingValue(text: '01/02/2026 - 3'), const TextEditingValue(text: '01/02/2026 - 3/')).text,
+        '01/02/2026 - 03/',
+      );
+      expect(
+        formatter.formatEditUpdate(const TextEditingValue(text: '01/02/2026 - 03/4/2026'), const TextEditingValue(text: '01/02/2026 - 03/4/2026/')).text,
+        '01/02/2026 - 03/04/2026',
+      );
+    });
+
+    test('DateRangeInputFormatter normalizes typed slashes in de_DE and supports custom separator', () {
+      final deFormatter = DateRangeInputFormatter(locale: 'de_DE');
+      expect(
+        deFormatter.formatEditUpdate(TextEditingValue.empty, const TextEditingValue(text: '1/2/2026')).text,
+        '01.02.2026 - ',
+      );
+
+      final customFormatter = DateRangeInputFormatter(separator: '~');
+      expect(
+        customFormatter.formatEditUpdate(const TextEditingValue(text: '01/02/2026'), const TextEditingValue(text: '01/02/2026/')).text,
+        '01/02/2026 ~ ',
+      );
+    });
+
     testWidgets('emits null parsedDateRange for invalid calendar date', (tester) async {
       DateRangeInputValue? latestValue;
       await pumpDateRangeField(tester, onDateRangeChanged: (v) => latestValue = v);

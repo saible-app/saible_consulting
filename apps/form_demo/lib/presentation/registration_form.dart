@@ -93,6 +93,11 @@ class const _TravelDatesField() extends StatelessWidget {
         decoration: InputDecoration(
           labelText: l10n.travelDatesLabel,
         ),
+        onDateRangeChanged: (input) {
+          context.read<RegistrationFormBloc>().add(
+            TravelDatesChanged(value: input),
+          );
+        },
       ),
     );
   }
@@ -202,6 +207,10 @@ class const _Actions() extends StatelessWidget {
     return BlocBuilder<RegistrationFormBloc, RegistrationFormState>(
       builder: (context, state) {
         void submitForm() {
+          final travelDates = state.travelDates;
+          final travelDatesLine = travelDates?.parsedDateRange != null
+              ? '\n${l10n.travelDatesPrefix}: ${travelDates!.rawText}'
+              : '';
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
@@ -209,7 +218,8 @@ class const _Actions() extends StatelessWidget {
                 '${l10n.dateOfBirthPrefix}: ${state.dateOfBirth.value.rawText}\n'
                 '${l10n.nationalityPrefix}: ${state.nationality.value?.tr(context)}\n'
                 '${l10n.countryOfResidencePrefix}: ${state.countryOfResidence.value?.tr(context)}\n'
-                '${l10n.phonePrefix}: ${state.phoneNumber.value.regionCode} ${state.phoneNumber.value.rawText}',
+                '${l10n.phonePrefix}: ${state.phoneNumber.value.regionCode} ${state.phoneNumber.value.rawText}'
+                '$travelDatesLine',
               ),
             ),
           );

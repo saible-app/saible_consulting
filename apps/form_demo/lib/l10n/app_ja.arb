@@ -28,6 +28,7 @@
   "submitButton": "デモフォームを送信",
   "formValidated": "フォームが検証されました！",
   "dateOfBirthPrefix": "生年月日",
+  "travelDatesPrefix": "旅行日程",
   "nationalityPrefix": "国籍",
   "countryOfResidencePrefix": "居住国",
   "phonePrefix": "電話",

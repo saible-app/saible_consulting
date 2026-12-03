@@ -69,6 +69,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dateOfBirthPrefix => 'Geburtsdatum';
 
   @override
+  String get travelDatesPrefix => 'Reisedaten';
+
+  @override
   String get nationalityPrefix => 'Staatsangehörigkeit';
 
   @override

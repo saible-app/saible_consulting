@@ -28,6 +28,7 @@
   "submitButton": "Envoyer le formulaire de démo",
   "formValidated": "Formulaire validé !",
   "dateOfBirthPrefix": "Date de naissance",
+  "travelDatesPrefix": "Dates de voyage",
   "nationalityPrefix": "Nationalité",
   "countryOfResidencePrefix": "Pays de résidence",
   "phonePrefix": "Téléphone",

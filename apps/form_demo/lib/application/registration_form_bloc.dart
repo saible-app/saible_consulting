@@ -46,5 +46,9 @@ class RegistrationFormBloc() extends Bloc<RegistrationFormEvent, RegistrationFor
         phoneNumber: PhoneNumberInputState.dirty(event.value)
       ));
     });
+
+    on<TravelDatesChanged>((event, emit) {
+      emit(state.copyWith(travelDates: event.value));
+    });
   }
 }
